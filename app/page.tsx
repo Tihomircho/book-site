@@ -10,6 +10,7 @@ import speedyOffices from "./data/speedy.json";
 export default function BookLandingPage() {
   const [selectedCity, setSelectedCity] = useState("");
   const [isCustomOffice, setIsCustomOffice] = useState(false);
+  const [agreedGDPR, setAgreedGDPR] = useState(false);
 
   // Състояние за годината на копирайта
   const [currentYear, setCurrentYear] = useState(2026); // базова стойност
@@ -74,7 +75,7 @@ export default function BookLandingPage() {
       alert("Моля, изберете офис на Еконт или Спиди от бутоните!");
       return;
     }
-
+    setAgreedGDPR(false);
     setLoading(true);
     try {
       await emailjs.send("service_kj8li9v", "template_7qwdcw7", formData);
@@ -480,6 +481,37 @@ export default function BookLandingPage() {
                   {statusMsg}
                 </div>
               )}
+              <div className="form-check text-start mb-3">
+                <input
+                  className="form-check-input bg-dark border-secondary"
+                  type="checkbox"
+                  id="gdprCheck"
+                  checked={agreedGDPR}
+                  onChange={(e) => setAgreedGDPR(e.target.checked)}
+                  required
+                />
+                <label
+                  className="form-check-label text-secondary small"
+                  htmlFor="gdprCheck"
+                >
+                  Съгласен съм личните ми данни (име и телефон) да бъдат
+                  използвани единствено за обработка и доставка на поръчката ми
+                  чрез куриер, съгласно{" "}
+                  <a
+                    href="#privacy-info"
+                    className="text-info text-decoration-underline"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      alert(
+                        "Политика за поверителност (GDPR):\n\nВашите данни (име, телефон и избран офис) се използват единствено за изпращане на поръчаната книга чрез Еконт или Спиди. Данните не се съхраняват в база данни на сайта, не се използват за маркетинг и не се предоставят на трети лица извън избрания куриер.",
+                      );
+                    }}
+                  >
+                    Политиката за поверителност
+                  </a>
+                  .
+                </label>
+              </div>
 
               <button
                 type="submit"
