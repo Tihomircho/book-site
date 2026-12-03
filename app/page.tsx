@@ -3,11 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Script from "next/script";
 import emailjs from "@emailjs/browser";
-
+import econtOffices from "./data/econt.json";
+import speedyOffices from "./data/speedy.json";
 // Премахнахме отделната async функция getCurrentYear, за да не чупим пререндеринга
 
 export default function BookLandingPage() {
-  // 2. ПРЕМАХНАТО е "async" оттук!
+  const [selectedCity, setSelectedCity] = useState("");
+  const [isCustomOffice, setIsCustomOffice] = useState(false);
 
   // Състояние за годината на копирайта
   const [currentYear, setCurrentYear] = useState(2026); // базова стойност
@@ -23,62 +25,47 @@ export default function BookLandingPage() {
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
 
+  {
+    formData.courier === "Econt" && !formData.office_name && (
+      <div className="border border-primary rounded overflow-hidden mb-3 bg-dark">
+        <iframe
+          src="https://econt.com"
+          width="100%"
+          height="450px"
+          style={{ border: "none" }}
+          title="Офиси на Еконт"
+        ></iframe>
+        <div className="p-3 bg-black border-top border-secondary text-start">
+          <label className="form-label text-white small mb-1">
+            Копирайте или напишете избрания от картата офис:
+          </label>
+          <input
+            type="text"
+            className="form-control bg-dark border-secondary text-white"
+            placeholder="Напр. гр. София, офис Люлин 3"
+            value={formData.office_name}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                office_name: e.target.value,
+                office_code: "ECONT",
+              })
+            }
+            required
+          />
+        </div>
+      </div>
+    );
+  }
+
   // Инициализация на EmailJS и безопасно взимане на текущата година в браузъра
   useEffect(() => {
     // Инициализираме EmailJS
-    emailjs.init("ВАШИЯ_EMAILJS_PUBLIC_KEY");
+    emailjs.init("_4tTnZoJe-Ig8Nz99");
 
     // Взимаме годината безопасно на клиента, без да застрашаваме Prerendering-а на Next.js
     setCurrentYear(new Date().getFullYear());
   }, []);
-
-  // Слушател за уиджета на Спиди (извлича данните от iframe)
-  useEffect(() => {
-    const handleSpeedyMessage = (event: MessageEvent) => {
-      if (event.origin.includes("speedy.bg") && event.data) {
-        try {
-          const officeData =
-            typeof event.data === "string"
-              ? JSON.parse(event.data)
-              : event.data;
-          if (officeData && officeData.id) {
-            setFormData((prev) => ({
-              ...prev,
-              office_name: `Офис Спиди: ${officeData.name || officeData.address?.fullAddress}`,
-              office_code: officeData.id.toString(),
-            }));
-            setStatusMsg("Успешно избран офис на Спиди!");
-          }
-        } catch (e) {
-          // Игнорираме грешни съобщения
-        }
-      }
-    };
-
-    window.addEventListener("message", handleSpeedyMessage);
-    return () => window.removeEventListener("message", handleSpeedyMessage);
-  }, []);
-
-  // Функция за отваряне на уиджета на Еконт
-  const openEcontMap = () => {
-    if (typeof window !== "undefined" && (window as any).EcontDeliveryWizard) {
-      (window as any).EcontDeliveryWizard.open({
-        clientCode: "",
-        onSelect: (responseData: any) => {
-          if (responseData && responseData.office) {
-            setFormData((prev) => ({
-              ...prev,
-              office_name: `Офис Еконт: ${responseData.office.name}, ${responseData.office.city.name}`,
-              office_code: responseData.office.code.toString(),
-            }));
-            setStatusMsg("Успешно избран офис на Еконт!");
-          }
-        },
-      });
-    } else {
-      alert("Уиджети на Еконт се зарежда... Моля, опитайте пак след секунда.");
-    }
-  };
 
   // Изпращане на формата през EmailJS
   const handleSubmit = async (e: React.FormEvent) => {
@@ -90,7 +77,7 @@ export default function BookLandingPage() {
 
     setLoading(true);
     try {
-      await emailjs.send("ВАШИЯ_SERVICE_ID", "ВАШИЯ_TEMPLATE_ID", formData);
+      await emailjs.send("service_kj8li9v", "template_7qwdcw7", formData);
       setStatusMsg(
         "Поръчката ви е приета успешно! Ще се свържем с вас за потвърждение.",
       );
@@ -110,7 +97,9 @@ export default function BookLandingPage() {
       setLoading(false);
     }
   };
-
+  const currentOffices = (
+    formData.courier === "Econt" ? econtOffices : speedyOffices
+  ) as Record<string, string[]>;
   return (
     <div className="bg-black text-light min-vh-screen">
       {/* 1. НАВИГАЦИЯ */}
@@ -347,67 +336,141 @@ export default function BookLandingPage() {
 
               <div className="mb-4">
                 <label className="form-label text-secondary small">
-                  Изберете начин на доставка
+                  1. Изберете куриер
                 </label>
                 <div className="d-flex gap-2 mb-3">
                   <button
                     type="button"
-                    className={`btn flex-fill fw-bold py-2 ${formData.courier === "Econt" ? "btn-primary" : "btn-outline-primary"}`}
+                    className={`btn flex-fill fw-bold py-2 ${
+                      formData.courier === "Econt"
+                        ? "btn-primary"
+                        : "btn-outline-primary"
+                    }`}
                     onClick={() => {
                       setFormData({
                         ...formData,
                         courier: "Econt",
                         office_name: "",
-                        office_code: "",
+                        office_code: "ECONT",
                       });
-                      openEcontMap();
+                      setSelectedCity("");
+                      setIsCustomOffice(false);
+                      setStatusMsg("");
                     }}
                   >
-                    🔵 Избери офис на Еконт
+                    🔵 Еконт
                   </button>
                   <button
                     type="button"
-                    className={`btn flex-fill fw-bold py-2 ${formData.courier === "Speedy" ? "btn-light" : "btn-outline-light"}`}
-                    onClick={() =>
+                    className={`btn flex-fill fw-bold py-2 ${
+                      formData.courier === "Speedy"
+                        ? "btn-danger"
+                        : "btn-outline-danger"
+                    }`}
+                    onClick={() => {
                       setFormData({
                         ...formData,
                         courier: "Speedy",
                         office_name: "",
-                        office_code: "",
-                      })
-                    }
+                        office_code: "SPEEDY",
+                      });
+                      setSelectedCity("");
+                      setIsCustomOffice(false);
+                      setStatusMsg("");
+                    }}
                   >
-                    🟢 Избери офис на Спиди
+                    🟢 Спиди
                   </button>
                 </div>
 
-                {/* Интерактивно вграждане на картата на Спиди, само ако е избрана */}
-                {formData.courier === "Speedy" && !formData.office_name && (
-                  <div
-                    className="border border-secondary rounded overflow-hidden mb-3"
-                    style={{ height: "400px" }}
-                  >
-                    <iframe
-                      id="frameOfficeLocator"
-                      name="frameOfficeLocator"
-                      src="https://speedy.bg този офис&mapControl=1"
-                      width="100%"
-                      height="100%"
-                      style={{ border: "none" }}
-                    ></iframe>
+                {/* 2. ИЗБОР НА ГРАД */}
+                {formData.courier && (
+                  <div className="mb-3 text-start">
+                    <label className="form-label text-secondary small">
+                      2. Изберете град
+                    </label>
+                    <select
+                      className="form-select bg-dark border-secondary text-white"
+                      value={selectedCity}
+                      onChange={(e) => {
+                        const city = e.target.value;
+                        setSelectedCity(city);
+                        setFormData({ ...formData, office_name: "" });
+                        setIsCustomOffice(city === "OTHER");
+                      }}
+                      required
+                    >
+                      <option value="">-- Изберете град --</option>
+                      {Object.keys(currentOffices).map((city) => (
+                        <option key={city} value={city}>
+                          {city}
+                        </option>
+                      ))}
+                      <option value="OTHER">
+                        Друго населено място (въведи ръчно)
+                      </option>
+                    </select>
                   </div>
                 )}
 
-                {/* Поле, показващо избрания офис */}
+                {/* 3. ИЗБОР НА ОФИС ОТ СПИСЪКА */}
+                {formData.courier && selectedCity && !isCustomOffice && (
+                  <div className="mb-3 text-start">
+                    <label className="form-label text-secondary small">
+                      3. Изберете офис на{" "}
+                      {formData.courier === "Econt" ? "Еконт" : "Спиди"}
+                    </label>
+                    <select
+                      className="form-select bg-dark border-secondary text-white"
+                      value={formData.office_name}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          office_name: e.target.value,
+                        })
+                      }
+                      required
+                    >
+                      <option value="">-- Изберете офис --</option>
+                      {currentOffices[selectedCity]?.map((office: string) => (
+                        <option
+                          key={office}
+                          value={`${selectedCity} - ${office}`}
+                        >
+                          {office}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {/* АКО Е ИЗБРАНО "ДРУГО НАСЕЛЕНО МЯСТО" */}
+                {formData.courier && isCustomOffice && (
+                  <div className="mb-3 text-start">
+                    <label className="form-label text-secondary small">
+                      3. Напишете град и офис на{" "}
+                      {formData.courier === "Econt" ? "Еконт" : "Спиди"}
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control bg-dark border-secondary text-white"
+                      placeholder="Напр. гр. Велико Търново, офис Център"
+                      value={formData.office_name}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          office_name: e.target.value,
+                        })
+                      }
+                      required
+                    />
+                  </div>
+                )}
+
+                {/* ПОТВЪРЖДЕНИЕ НА ИЗБРАНИЯ ОФИС */}
                 {formData.office_name && (
-                  <div className="alert alert-success border-0 bg-success bg-opacity-20 text-success p-3 rounded mb-3">
-                    <strong className="d-block text-white">
-                      Място за доставка:
-                    </strong>
-                    {formData.office_name}{" "}
-                    <span className="badge bg-dark text-success ms-1">
-                      ID: {formData.office_code}
-                    </span>
+                  <div className="alert alert-success border-0 bg-success bg-opacity-20 text-white p-2 small rounded">
+                    <strong>Избрана доставка:</strong> {formData.office_name}
                   </div>
                 )}
               </div>
