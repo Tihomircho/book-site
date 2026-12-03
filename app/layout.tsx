@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "КЕЛЕШ – Мариян Маринов | Автобиографичен роман",
   description:
     "„Мислиш, че животът ти е труден? Прочети моята история.“ Една брутално откровена изповед за паданията, поуките и новото начало. Поръчай директно от автора.",
+  verification: {
+    google: "frgUALBlhZ4Vz425oLnQPRi1jrW22gsdKNLoQQcSpHk", // <-- Поставете копирания код тук
+  },
   openGraph: {
     title: "КЕЛЕШ – Мариян Маринов",
     description:
