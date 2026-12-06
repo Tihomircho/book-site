@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "КЕЛЕШ – Мариян Маринов",
     images: [
       {
-        url: "/cover-jivota-na-edin-kelesh.png",
+        url: "/assets/cover-jivota-na-edin-kelesh.png",
         width: 800,
         height: 1067,
         alt: "Корица на книгата КЕЛЕШ – Мариян Маринов",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "КЕЛЕШ – Мариян Маринов",
     description:
       "Една брутално откровена изповед за паданията, поуките и новото начало.",
-    images: ["/cover-jivota-na-edin-kelesh.png"],
+    images: ["/assets/cover-jivota-na-edin-kelesh.png"],
   },
 };
 
