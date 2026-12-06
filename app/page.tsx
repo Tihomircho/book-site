@@ -106,12 +106,26 @@ export default function BookLandingPage() {
       {/* 1. НАВИГАЦИЯ */}
       <header className="navbar navbar-expand-md navbar-dark bg-dark bg-opacity-75 border-bottom border-secondary sticky-top backdrop-blur">
         <div className="container py-2">
-          <a
-            className="navbar-brand fw-bold text-danger tracking-wider text-uppercase"
-            href="#"
-          >
-            Мариян Маринов
-          </a>
+          <div className="d-flex align-items-center gap-3">
+            <a
+              className="navbar-brand fw-bold text-danger tracking-wider text-uppercase"
+              href="#"
+            >
+              Мариян Маринов
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61595109503073&mibextid=wwXIfr&rdid=rPQKrMcwMCLqoLHL&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1ChYKJ3zQn%2F%3Fmibextid%3DwwXIfr#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/assets/facebook-icon-2.1b.jpg"
+                alt="facebook"
+                style={{ width: "70%", maxWidth: "50px" }}
+                className="img-fluid"
+              />
+            </a>
+          </div>
           <div className="d-flex align-items-center gap-3">
             <nav className="d-none d-md-flex gap-4 me-3">
               <a
@@ -284,6 +298,26 @@ export default function BookLandingPage() {
         id="buy-now"
         className="bg-dark bg-opacity-50 border-top border-secondary py-5 text-center"
       >
+        <div className="text-center  d-flex justify-content-center align-items-center">
+          <a
+            href="https://www.facebook.com/profile.php?id=61595109503073&mibextid=wwXIfr&rdid=rPQKrMcwMCLqoLHL&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1ChYKJ3zQn%2F%3Fmibextid%3DwwXIfr#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="/assets/facebook-icon-4.jpg"
+              alt="facebook"
+              style={{
+                width: "100%",
+                maxWidth: "80px",
+                border: "solid 3px #ed7f2b",
+                borderRadius: "50%",
+              }}
+              className="img-fluid"
+            />
+          </a>
+        </div>
+
         <div className="container py-4">
           <h2 className="fw-extrabold text-white text-uppercase mb-3">
             Вземи своето копие
@@ -401,15 +435,15 @@ export default function BookLandingPage() {
                       }}
                       required
                     >
+                      <option value="OTHER">
+                        Друго населено място (въведи ръчно)
+                      </option>
                       <option value="">-- Изберете град --</option>
                       {Object.keys(currentOffices).map((city) => (
                         <option key={city} value={city}>
                           {city}
                         </option>
                       ))}
-                      <option value="OTHER">
-                        Друго населено място (въведи ръчно)
-                      </option>
                     </select>
                   </div>
                 )}
