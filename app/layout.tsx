@@ -19,11 +19,15 @@ export const metadata: Metadata = {
   verification: {
     google: "frgUALBlhZ4Vz425oLnQPRi1jrW22gsdKNLoQQcSpHk", // <-- Поставете копирания код тук
   },
+  icons: {
+    icon: "/assets/fav-icon.jpg", // Сложи файла favicon.png в папка public/
+    apple: "/assets/fav-icon.jpg", // За икона при запазване на iPhone/iPad
+  },
   openGraph: {
     title: "КЕЛЕШ – Мариян Маринов",
     description:
       "Една брутално откровена изповед за паданията, поуките и новото начало. Поръчай книгата директно от автора с преглед преди плащане.",
-    url: "https://vercel.app",
+    url: "https://kelesh.vercel.app/",
     siteName: "КЕЛЕШ – Мариян Маринов",
     images: [
       {
