@@ -208,7 +208,7 @@ export default function BookLandingPage() {
                   boxShadow: "inset -10px 0px 30px rgba(0,0,0,0.8)",
                 }}
               >
-                <span className="text-white-50 fw-bold tracking-widest text-uppercase">
+                <span className="text-white-50 fw-bold tracking-widest text-uppercase pt-2">
                   Корица: КЕЛЕШ
                 </span>
                 <small className="text-danger mt-2">
