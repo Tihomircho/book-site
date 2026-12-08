@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "КЕЛЕШ – Мариян Маринов",
     description:
       "Една брутално откровена изповед за паданията, поуките и новото начало. Поръчай книгата директно от автора с преглед преди плащане.",
-    url: "https://kelesh.vercel.app/",
+    url: "https://kelesh.bg",
     siteName: "КЕЛЕШ – Мариян Маринов",
     images: [
       {

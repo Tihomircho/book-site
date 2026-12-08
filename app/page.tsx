@@ -98,11 +98,53 @@ export default function BookLandingPage() {
       setLoading(false);
     }
   };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["Book", "Product"],
+    name: "КЕЛЕШ",
+    alternateName: "КЕЛЕШ – Мариян Маринов",
+    description:
+      "Една брутално откровена изповед за паданията, поуките и новото начало. Автобиографичен роман от Мариян Маринов.",
+    image: "https://kelesh.bg",
+    url: "https://kelesh.bg",
+    inLanguage: "bg",
+    genre: "Автобиографичен роман",
+    author: {
+      "@type": "Person",
+      name: "Мариян Маринов",
+    },
+    offers: {
+      "@type": "Offer",
+      url: "https://kelesh.bg",
+      priceCurrency: "EUR",
+      price: "12.00",
+      availability: "https://schema.org",
+      itemCondition: "https://schema.org",
+      seller: {
+        "@type": "Person",
+        name: "Мариян Маринов",
+      },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "BG",
+        },
+      },
+    },
+  };
   const currentOffices = (
     formData.courier === "Econt" ? econtOffices : speedyOffices
   ) as Record<string, string[]>;
+
   return (
     <div className="bg-black text-light min-vh-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* 1. НАВИГАЦИЯ */}
       <header className="navbar navbar-expand-md navbar-dark bg-dark bg-opacity-75 border-bottom border-secondary sticky-top backdrop-blur">
         <div className="container py-2">
