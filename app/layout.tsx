@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "„Мислиш, че животът ти е труден? Прочети моята история.“ Една брутално откровена изповед за паданията, поуките и новото начало. Поръчай директно от автора.",
   verification: {
-    google: "frgUALBlhZ4Vz425oLnQPRi1jrW22gsdKNLoQQcSpHk", // <-- Поставете копирания код тук
+    google: "mOBSmnVE7B1cW_UNj08goGvQKZHdTAlkfL8YBdEiYo8", // <-- Поставете копирания код тук
   },
   icons: {
     icon: "/assets/fav-icon.jpg", // Сложи файла favicon.png в папка public/
