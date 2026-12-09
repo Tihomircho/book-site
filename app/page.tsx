@@ -431,7 +431,7 @@ export default function BookLandingPage() {
                         office_code: "ECONT",
                       });
                       setSelectedCity("");
-                      setIsCustomOffice(false);
+                      setIsCustomOffice(true);
                       setStatusMsg("");
                     }}
                   >
@@ -452,7 +452,7 @@ export default function BookLandingPage() {
                         office_code: "SPEEDY",
                       });
                       setSelectedCity("");
-                      setIsCustomOffice(false);
+                      setIsCustomOffice(true);
                       setStatusMsg("");
                     }}
                   >
@@ -461,7 +461,7 @@ export default function BookLandingPage() {
                 </div>
 
                 {/* 2. ИЗБОР НА ГРАД */}
-                {formData.courier && (
+                {/* {formData.courier && (
                   <div className="mb-3 text-start">
                     <label className="form-label text-secondary small">
                       2. Изберете град
@@ -488,10 +488,10 @@ export default function BookLandingPage() {
                       ))}
                     </select>
                   </div>
-                )}
+                )} */}
 
                 {/* 3. ИЗБОР НА ОФИС ОТ СПИСЪКА */}
-                {formData.courier && selectedCity && !isCustomOffice && (
+                {/* {formData.courier && selectedCity && !isCustomOffice && (
                   <div className="mb-3 text-start">
                     <label className="form-label text-secondary small">
                       3. Изберете офис на{" "}
@@ -519,13 +519,13 @@ export default function BookLandingPage() {
                       ))}
                     </select>
                   </div>
-                )}
+                )} */}
 
                 {/* АКО Е ИЗБРАНО "ДРУГО НАСЕЛЕНО МЯСТО" */}
                 {formData.courier && isCustomOffice && (
                   <div className="mb-3 text-start">
                     <label className="form-label text-secondary small">
-                      3. Напишете град и офис на{" "}
+                      2. Напишете град и офис на{" "}
                       {formData.courier === "Econt" ? "Еконт" : "Спиди"}
                     </label>
                     <input
